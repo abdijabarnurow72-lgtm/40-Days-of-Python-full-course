@@ -44,7 +44,8 @@ jobs:
         run: |
           python - <<'PY'
           from pathlib import Path
-                    html = Path("docs/index.html").read_text(encoding="utf-8")
+          import re
+          html = Path("docs/index.html").read_text(encoding="utf-8")
           match = re.search(r"<script>(.*?)</script>", html, re.S)
           if not match:
               raise SystemExit("Dashboard script was not found.")
