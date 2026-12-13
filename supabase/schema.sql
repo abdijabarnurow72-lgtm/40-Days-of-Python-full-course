@@ -92,7 +92,7 @@ language sql
 stable
 security definer
 set search_path = ''
-as $$
+as $lb$
 select p.id,
          coalesce(p.username, p.display_name),
          coalesce(sum(sp.best_points), 0)::int,
@@ -103,7 +103,7 @@ select p.id,
   group by p.id, p.username, p.display_name
   order by coalesce(sum(sp.best_points), 0) desc, coalesce(p.username, p.display_name) asc
   limit 100;
-$;
+$lb$;
 revoke all on function public.get_leaderboard() from public;
 grant execute on function public.get_leaderboard() to authenticated;
 
