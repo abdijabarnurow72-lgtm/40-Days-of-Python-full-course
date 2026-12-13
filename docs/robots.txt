@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /auth.html
+Disallow: /lessons.html
+Sitemap: https://abdijabarnurow72-lgtm.github.io/40-Days-of-Python-full-course/sitemap.xml
