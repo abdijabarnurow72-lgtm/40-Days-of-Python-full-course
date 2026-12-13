@@ -44,8 +44,7 @@ jobs:
         run: |
           python - <<'PY'
           from pathlib import Path
-          import re
-          html = Path("docs/index.html").read_text(encoding="utf-8")
+                    html = Path("docs/index.html").read_text(encoding="utf-8")
           match = re.search(r"<script>(.*?)</script>", html, re.S)
           if not match:
               raise SystemExit("Dashboard script was not found.")
@@ -69,7 +68,7 @@ jobs:
           reader = Path("docs/lessons.js").read_text(encoding="utf-8")
           if 'const BUCKET = "course-lessons"' not in reader:
               raise SystemExit("Lesson reader is not configured for the private course-lessons bucket.")
-          if not re.search(r'client\\.storage\\.from\\(BUCKET\\)\\.download', reader):
+          if 'client.storage.from(BUCKET).download' not in reader:
               raise SystemExit("Lesson reader must download lesson content from private storage.")
           print("Private lesson files are absent from the public repository and the reader uses Supabase private storage.")
           PY
