@@ -210,3 +210,39 @@ jobs:
               sha: current.data.sha,
               branch: "main"
             });
+
+      - name: Publish public certificate announcement
+        uses: actions/github-script@v7
+        env:
+          LEARNER_NAME: ${{ inputs.learner_name }}
+          GITHUB_USERNAME: ${{ inputs.github_username }}
+          CERTIFICATE_ID: PY40-${{ github.run_number }}
+          GRADING_RUN_URL: ${{ inputs.grading_run_url }}
+        with:
+          script: |
+            const name = process.env.LEARNER_NAME.trim();
+            const username = process.env.GITHUB_USERNAME.trim().replace(/^@/, "");
+            const certificateId = process.env.CERTIFICATE_ID;
+            const verifyUrl = "https://abdijabarnurow72-lgtm.github.io/40-Days-of-Python-full-course/#verify";
+            const title = "🎓 Certificate awarded: " + name + " (@" + username + ")";
+            const body = [
+              "## Congratulations on completing the 40 Days of Python challenge!",
+              "",
+              "**Learner:** " + name + " (@" + username + ")",
+              "**Verified score:** 1,000 / 1,000 points",
+              "**Certificate ID:** " + certificateId,
+              "",
+              "The learner has passed all 200 trusted course checks. The certificate ID is recorded in the public verification register.",
+              "",
+              "[Verify this certificate](" + verifyUrl + ")",
+              "[View the successful grading run](" + process.env.GRADING_RUN_URL + ")",
+              "",
+              "This is an independent learning challenge certificate, not academic accreditation or a professional qualification."
+            ].join("\n");
+            await github.rest.issues.create({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              title,
+              body,
+              labels: ["certificate", "achievement"]
+            });
