@@ -58,12 +58,18 @@ jobs:
           node --check docs/lessons.js
       - name: Check private lesson upload script
         run: python -m py_compile scripts/upload_private_lessons.py
-      - name: Confirm all 40 lesson sources exist before migration
+      - name: Confirm private lesson architecture
         run: |
           python - <<'PY'
           from pathlib import Path
-          lessons = sorted(Path(".").glob("Day-*.md"))
-          if len(lessons) != 40:
-              raise SystemExit(f"Expected 40 Day Markdown files, found {len(lessons)}")
-          print(f"Found {len(lessons)} lesson source files.")
+          import re
+          public_lessons = list(Path(".").glob("Day-*.md"))
+          if public_lessons:
+              raise SystemExit(f"Private lesson files must not be committed publicly: {[p.name for p in public_lessons]}")
+          reader = Path("docs/lessons.js").read_text(encoding="utf-8")
+          if 'const BUCKET = "course-lessons"' not in reader:
+              raise SystemExit("Lesson reader is not configured for the private course-lessons bucket.")
+          if not re.search(r'client\\.storage\\.from\\(BUCKET\\)\\.download', reader):
+              raise SystemExit("Lesson reader must download lesson content from private storage.")
+          print("Private lesson files are absent from the public repository and the reader uses Supabase private storage.")
           PY
