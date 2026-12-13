@@ -21,9 +21,9 @@ Read [GitHub Challenge Setup](README-CHALLENGE-SETUP.md) for instructions on for
 
 Days 1–40 each have a trusted five-test grading suite worth 25 points (1,000 points total). GitHub Actions checks learner submissions in pull requests. Scores shown by GitHub Actions are pull-request snapshots, not permanent transcripts. The test suites are verified with correct and deliberately incorrect sample submissions.
 
-## Course score and certificates
+## Points and certificates
 
-The proposed course score is 1,000 points. Certificate eligibility requires instructor verification of completion and results. Certificates from this independent learning challenge are not academic accreditation or a professional qualification.
+The course awards up to 25 points per day (1,000 points total). See [Points, achievements and certificates](POINTS-AND-CERTIFICATES.md) for the scoring rules and certificate process. The maintainer-approved [Issue course certificate workflow](.github/workflows/certificate.yml) creates a PDF artifact only after verified completion with 1,000/1,000 points. Certificates from this independent learning challenge are not academic accreditation or a professional qualification.
 
 ## Contributing
 
