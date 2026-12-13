@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Private 40-day Python lessons for registered learners.">
+<title>Course Lessons | 40 Days of Python</title>
+<style>
+:root{color-scheme:dark;--bg:#091321;--panel:#122238;--panel2:#182c46;--line:#2d4664;--text:#edf4ff;--muted:#adbed3;--accent:#65d4e4;--good:#8ce0b4;--bad:#ffaaaa}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.6 system-ui,Arial,sans-serif}header{background:#101e32;border-bottom:1px solid var(--line);padding:18px max(16px,calc((100% - 1200px)/2);display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}h1{font-size:clamp(22px,4vw,30px);margin:0}a{color:var(--accent)}button{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:9px;padding:9px 12px;cursor:pointer;font:inherit}button:hover,button.active{border-color:var(--accent);color:var(--accent)}.signout{border-color:#725050}.muted{color:var(--muted)}main{max-width:1200px;margin:22px auto;padding:0 16px}.layout{display:grid;grid-template-columns:minmax(220px,300px) minmax(0,1fr);gap:16px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}.lesson-list{display:grid;gap:7px;max-height:75vh;overflow:auto}.lesson-list button{text-align:left}.lesson-list button span{display:block;font-size:12px;color:var(--muted)}.content{min-height:65vh}.content h2{margin-top:0}.content pre{overflow:auto;background:#07101c;padding:14px;border-radius:10px;border:1px solid var(--line)}.content code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}.content :not(pre)>code{background:#07101c;padding:2px 5px;border-radius:5px}.content table{border-collapse:collapse;display:block;overflow:auto}.content th,.content td{border:1px solid var(--line);padding:8px;text-align:left}.content blockquote{border-left:3px solid var(--accent);padding-left:12px;color:var(--muted)}.status{margin:10px 0;padding:10px;border-radius:9px;background:#0b192a;color:var(--muted);white-space:pre-wrap}.error{color:var(--bad)}.toplinks{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.hidden{display:none!important}@media(max-width:750px){.layout{grid-template-columns:1fr}.lesson-list{grid-template-columns:repeat(2,minmax(0,1fr));max-height:340px}.lesson-list button{font-size:13px}.content{min-height:45vh}}
+</style>
+</head>
+<body>
+<header><div><h1>🐍 40 Days of Python</h1><div class="muted">Private learner course area</div></div><div class="toplinks"><span id="account" class="muted">Checking account…</span><a href="./index.html">Dashboard</a><button id="signOut" class="signout" type="button">Log out</button></div></header>
+<main>
+<div id="pageStatus" class="status">Checking your account access…</div>
+<div class="layout">
+<aside class="panel"><h2>Course outline</h2><p class="muted">Choose a day to open its lesson. You must be signed in with a confirmed email address.</p><div id="lessonList" class="lesson-list"></div></aside>
+<section class="panel content"><div id="lessonContent"><h2>Welcome to the course</h2><p class="muted">Select a lesson from the course outline.</p></div></section>
+</div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/marked@15/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3/dist/purify.min.js"></script>
+<script src="./supabase-config.js"></script><script src="./lessons.js"></script>
+</body></html>
