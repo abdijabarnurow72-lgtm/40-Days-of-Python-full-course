@@ -13,15 +13,17 @@ from urllib.request import Request, urlopen
 BUCKET = "course-lessons"
 EXPECTED_LESSONS = 40
 BASE_URL = os.environ.get("SUPABASE_URL", "").rstrip("/")
-SERVICE_KEY = os.environ.get("SUPABASE_SERVICE_ROLE_KEY", "").strip()
+ADMIN_KEY = os.environ.get("SUPABASE_STORAGE_ADMIN_KEY", "").strip()
 
 
 def request(url: str, method: str, body: bytes | None = None, content_type: str = "application/json") -> bytes:
     headers = {
-        "apikey": SERVICE_KEY,
-        "Authorization": f"Bearer {SERVICE_KEY}",
+        "apikey": ADMIN_KEY,
         "Content-Type": content_type,
     }
+    if ADMIN_KEY.startswith("eyJ"):
+        # Legacy service_role JWT; modern sb_secret_ keys belong only in apikey.
+        headers["Authorization"] = f"Bearer {ADMIN_KEY}"
     if method == "POST":
         headers["x-upsert"] = "true"
     req = Request(url, data=body, headers=headers, method=method)
@@ -36,8 +38,8 @@ def request(url: str, method: str, body: bytes | None = None, content_type: str 
 
 
 def main() -> int:
-    if not BASE_URL.startswith("https://") or not SERVICE_KEY:
-        print("Required GitHub Actions secrets SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY are missing.")
+    if not BASE_URL.startswith("https://") or not (ADMIN_KEY.startswith("eyJ") or ADMIN_KEY.startswith("sb_secret_")):
+        print("Required GitHub Actions secrets SUPABASE_URL and SUPABASE_STORAGE_ADMIN_KEY are missing or the admin key format is not recognized.")
         return 1
 
     files = sorted(Path(".").glob("Day-*.md"))
