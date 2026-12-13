@@ -43,11 +43,11 @@ The 40 source lesson Markdown files are currently in the public repository. A lo
 To place the lessons in private Supabase Storage:
 
 1. In Supabase, open **Project Settings → API Keys** (or **Settings → API**, depending on the dashboard version).
-2. Copy your **Project URL** and the **service_role / secret key**.
+2. Copy your **Project URL** and a privileged Storage upload key. Prefer the newer **secret key** beginning with `sb_secret_`; a legacy `service_role` JWT also works.
 3. In GitHub, open this repository → **Settings → Secrets and variables → Actions**.
 4. Add these two **Actions secrets**:
    - `SUPABASE_URL` — your Supabase Project URL.
-   - `SUPABASE_SERVICE_ROLE_KEY` — the service_role / secret key.
+   - `SUPABASE_STORAGE_ADMIN_KEY` — the secret key (`sb_secret_...`) or legacy `service_role` JWT.
 5. Do not paste the service-role key into this chat or commit it to the repository.
 
 ## 5. Upload and verify the lessons
