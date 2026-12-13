@@ -1,0 +1,49 @@
+name: Python Challenge Autograding
+
+on:
+  pull_request:
+    paths:
+      - "submissions/**"
+      - "tests/**"
+      - "grading/**"
+      - ".github/workflows/grade.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: python-challenge-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  grade:
+    name: Grade learner submissions
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out trusted course files
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: course
+          persist-credentials: false
+
+      - name: Check out learner submission
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ github.event.pull_request.head.repo.full_name }}
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: learner
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run trusted tests against learner files
+        working-directory: course
+        env:
+          LEARNER_DIR: ${{ github.workspace }}/learner
+          PYTHONPATH: ${{ github.workspace }}/course
+        run: python grading/grade.py
