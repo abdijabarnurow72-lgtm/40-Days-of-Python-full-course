@@ -1,0 +1,46 @@
+name: Python Challenge Autograding
+on:
+  pull_request:
+    paths: ["submissions/**","tests/**","grading/**",".github/workflows/grade.yml"]
+permissions:
+  contents: read
+concurrency:
+  group: python-challenge-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  grade:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: course
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ github.event.pull_request.head.repo.full_name }}
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: learner
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install grading dependencies
+        working-directory: course
+        run: python -m pip install -r grading/requirements.txt
+      - name: Run trusted grader
+        working-directory: course
+        env:
+          LEARNER_DIR: ${{ github.workspace }}/learner
+          PYTHONPATH: ${{ github.workspace }}/course
+          MPLBACKEND: Agg
+        run: python grading/grade.py
+      - name: Upload machine-readable score
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: grade-result
+          path: course/grade-result.json
+          if-no-files-found: warn
+          retention-days: 30

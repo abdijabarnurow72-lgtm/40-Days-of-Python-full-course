@@ -1,0 +1,69 @@
+name: Student platform tests
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "grading/record_progress.py"
+      - "platform_tests/**"
+      - "docs/index.html"
+      - "docs/auth.html"
+      - "docs/auth.js"
+      - "docs/lessons.html"
+      - "docs/lessons.js"
+      - "scripts/upload_private_lessons.py"
+      - ".github/workflows/upload-private-lessons.yml"
+      - ".github/workflows/platform-tests.yml"
+  pull_request:
+    paths:
+      - "grading/record_progress.py"
+      - "platform_tests/**"
+      - "docs/index.html"
+      - "docs/auth.html"
+      - "docs/auth.js"
+      - "docs/lessons.html"
+      - "docs/lessons.js"
+      - "scripts/upload_private_lessons.py"
+      - ".github/workflows/upload-private-lessons.yml"
+      - ".github/workflows/platform-tests.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  platform-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Test permanent gradebook
+        run: python -m unittest discover -s platform_tests -v
+      - name: Check dashboard JavaScript syntax
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import re
+          html = Path("docs/index.html").read_text(encoding="utf-8")
+          match = re.search(r"<script>(.*?)</script>", html, re.S)
+          if not match:
+              raise SystemExit("Dashboard script was not found.")
+          Path("/tmp/dashboard.js").write_text(match.group(1), encoding="utf-8")
+          PY
+          node --check /tmp/dashboard.js
+      - name: Check authentication and lesson JavaScript
+        run: |
+          node --check docs/auth.js
+          node --check docs/lessons.js
+      - name: Check private lesson upload script
+        run: python -m py_compile scripts/upload_private_lessons.py
+      - name: Confirm all 40 lesson sources exist before migration
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          lessons = sorted(Path(".").glob("Day-*.md"))
+          if len(lessons) != 40:
+              raise SystemExit(f"Expected 40 Day Markdown files, found {len(lessons)}")
+          print(f"Found {len(lessons)} lesson source files.")
+          PY
