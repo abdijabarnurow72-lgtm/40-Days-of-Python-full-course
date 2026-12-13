@@ -28,7 +28,11 @@ def day_of(name):
 def main():
     root=Path(__file__).resolve().parents[1]; os.chdir(root)
     tests=list(flatten(unittest.TestLoader().discover(str(root/"tests"),pattern="test_*.py",top_level_dir=str(root))))
-    if not tests: print("No tests found"); return 2
+    selected=os.environ.get("TEST_DAYS","").strip()
+    if selected:
+        wanted={int(x) for x in selected.split(",") if x.strip().isdigit()}
+        tests=[t for t in tests if day_of(t.id()) in wanted]
+    if not tests: print("No tests found for the changed submission days"); return 2
     r=Runner(verbosity=2).run(unittest.TestSuite(tests)); days={}
     for row in r.rows:
         d=day_of(row["test"])
