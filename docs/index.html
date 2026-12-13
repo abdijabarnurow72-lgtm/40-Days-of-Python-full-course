@@ -27,4 +27,5 @@ document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{document.query
 $("showUser").onclick=()=>showProfile($("userInput").value.trim().replace(/^@/,""));$("ranking").onclick=e=>{let a=e.target.closest("[data-user]");if(a){e.preventDefault();$("userInput").value=a.dataset.user;document.querySelector('[data-tab="student"]').click();showProfile(a.dataset.user)}};
 $("verifyBtn").onclick=()=>{let id=$("certInput").value.trim(),c=certs.find(x=>x.certificate_id===id);$("certResult").innerHTML=c?'<p class="good">✓ Verified certificate</p><p>'+esc(c.learner_name)+' (@'+esc(c.github_username)+')</p><p>Score: '+c.verified_score+'/1000 · Issued: '+esc(c.issued_at)+'</p><p>ID: '+esc(c.certificate_id)+'</p>':'<p class="bad">No matching certificate in the official register.</p>'};
 Promise.all([fetch("./data/students.json").then(r=>r.json()),fetch("./data/certificates.json").then(r=>r.json())]).then(([s,c])=>{learners=s.students||{};certs=c.certificates||[];render()}).catch(()=>{$("allPct").textContent="Unable to load data. Enable GitHub Pages with /docs as its source."});
-</script></body></html>
+</script><!-- Dashboard deployment refresh -->
+</body></html>
