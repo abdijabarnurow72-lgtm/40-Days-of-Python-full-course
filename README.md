@@ -2,16 +2,11 @@
 
 Welcome to this free, practical Python course. It is designed to guide learners from Python fundamentals toward programming, automation, and introductory data analysis.
 
-## Course lessons
+## Course lessons and student registration
 
-Work through the daily lessons in order:
+Use the [student access page](https://abdijabarnurow72-lgtm.github.io/40-Days-of-Python-full-course/auth.html) to create an account or log in. After confirming your email, open the protected [course lessons page](https://abdijabarnurow72-lgtm.github.io/40-Days-of-Python-full-course/lessons.html).
 
-- [Day 1 — Setup](Day-01-Setup.md)
-- [Day 2 — Python Syntax](Day-02-Python-Syntax.md)
-- [Day 3 — Variables](Day-03-Variables.md)
-- [Day 4 — Data Types](Day-04-Data-Types.md)
-- [Day 5 — Operators](Day-05-Operators.md)
-- Continue through [Day 40 — Final Project and Assessment](Day-40-Final-Project-and-Assessment.md).
+Lesson content is served from the private Supabase `course-lessons` storage bucket after the administrator completes and verifies the private lesson migration. See [Private lesson migration](PRIVATE-LESSON-MIGRATION.md) for the one-time administrator setup.
 
 ## Join the challenge
 
