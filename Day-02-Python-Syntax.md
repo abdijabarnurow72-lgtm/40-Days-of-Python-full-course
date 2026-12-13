@@ -61,9 +61,9 @@ Python names are case-sensitive: `score`, `Score` and `SCORE` are different name
 print("=" * 30)
 print("MY PYTHON LEARNING PROFILE")
 print("=" * 30)
-print("Name: Abdijabar")
-print("Field: Actuarial Science")
-print("Goal: Learn Python for data analysis")
+print("Name: Your name")
+print("Field: Your course")
+print("Goal: Your Python learning goal")
 ```
 
 ## Practice
@@ -72,8 +72,22 @@ print("Goal: Learn Python for data analysis")
 3. Use `sep="-"` to print three words separated by hyphens.
 4. Add two comments explaining your program.
 
-## Daily challenge
-Create `day02.py` that prints a neat five-line introduction about your learning goals. Run it from the VS Code terminal.
+## Daily challenge — 25 points
+Create `submissions/day-02/solution.py`. Use `print()` to display exactly these three lines:
+
+```text
+Hello, Python!
+Python is fun!
+40 Days of Python starts now!
+```
+
+Run it from your terminal:
+
+```bash
+python submissions/day-02/solution.py
+```
+
+The automatic grader checks the exact lines, their order, the total number of lines, and whether the program exits successfully. See [the Day 2 assignment](assignments/day-02.md).
 
 **Remember:** Python keywords and function names must be typed correctly. Text values need quotation marks; numbers do not.
 

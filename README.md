@@ -1,49 +1,30 @@
-# Writing trusted grading tests (course owner)
+# 40 Days of Python — Complete Learning Challenge
 
-Tests in this folder are checked out from the official repository's base commit, not from the learner's fork.
+Welcome to this free, practical Python course. It is designed to guide learners from Python fundamentals toward programming, automation, and introductory data analysis.
 
-For every new day:
-1. Create `tests/test_dayXX.py`.
-2. Match the requirements in `assignments/day-XX.md`.
-3. Make the points add up to exactly 25.
-4. Decorate every test method with `@points(5)` (or other weights totaling 25).
-5. Read learner files only from `LEARNER_DIR`.
-6. For simple scripts, execute them with `subprocess.run`, a short timeout, and no network or secrets.
-7. Test correct and incorrect submissions locally before publishing.
+## Course lessons
 
-Example pattern:
+Work through the daily lessons in order:
 
-```python
-import os
-import subprocess
-import sys
-import unittest
-from pathlib import Path
-from grading.grade import points
+- [Day 1 — Setup](Day-01-Setup.md)
+- [Day 2 — Python Syntax](Day-02-Python-Syntax.md)
+- [Day 3 — Variables](Day-03-Variables.md)
+- [Day 4 — Data Types](Day-04-Data-Types.md)
+- [Day 5 — Operators](Day-05-Operators.md)
+- Continue through [Day 40 — Final Project and Assessment](Day-40-Final-Project-and-Assessment.md).
 
-LEARNER_DIR = Path(os.environ.get("LEARNER_DIR", "."))
+## Join the challenge
 
-class Day03Tests(unittest.TestCase):
-    @classmethod
-    def setUpClass(cls):
-        cls.solution = LEARNER_DIR / "submissions" / "day-03" / "solution.py"
+Read [GitHub Challenge Setup](README-CHALLENGE-SETUP.md) for instructions on forking the repository, submitting assignments, and receiving automated feedback.
 
-    def setUp(self):
-        if not self.solution.is_file():
-            self.skipTest("Day 3 not submitted")
+## Automatic grading status
 
-    def run_solution(self):
-        return subprocess.run(
-            [sys.executable, str(self.solution)],
-            cwd=self.solution.parent,
-            capture_output=True, text=True, timeout=5, check=False
-        )
+The first autograded exercise is Day 2 (25 points). Other days require their own trusted tests to be written and validated before they can be marked as automatically graded. Scores shown by GitHub Actions are pull-request snapshots, not permanent transcripts.
 
-    @points(5)
-    def test_requirement_one(self):
-        result = self.run_solution()
-        self.assertEqual(result.returncode, 0)
-        self.assertIn("REPLACE WITH EXPECTED OUTPUT", result.stdout)
-```
+## Course score and certificates
 
-Do not copy the example unchanged and call it a complete grading suite. Learner code is untrusted: use GitHub-hosted ephemeral runners, no secrets, read-only permissions, no persisted checkout credentials, and strict timeouts.
+The proposed course score is 1,000 points. Certificate eligibility requires instructor verification of completion and results. Certificates from this independent learning challenge are not academic accreditation or a professional qualification.
+
+## Contributing
+
+Learners should submit work through their own fork and pull request. Do not push learner submissions directly to the official `main` branch.
