@@ -2,7 +2,7 @@
 
 **Maximum score: 25 points**
 
-Read [Day 02 — Python Syntax, Comments and print()](../../Day-02-Python-Syntax.md).
+Read [Day 02 — Python Syntax, Comments and print()](https://abdijabarnurow72-lgtm.github.io/40-Days-of-Python-full-course/lessons.html).
 
 Create this file in your fork:
 

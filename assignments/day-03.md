@@ -2,7 +2,7 @@
 
 **Maximum score: 25 points**
 
-Read [Day 03 — Variables and Naming Rules](../../Day-03-Variables.md).
+Read [Day 03 — Variables and Naming Rules](https://abdijabarnurow72-lgtm.github.io/40-Days-of-Python-full-course/lessons.html).
 
 Create this file in your fork:
 

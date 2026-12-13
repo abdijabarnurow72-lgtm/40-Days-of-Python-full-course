@@ -2,7 +2,7 @@
 
 **Maximum score: 25 points**
 
-Complete the setup tasks in [Day 1 — Set Up Your Python Development Environment](../Day-01-Setup.md).
+Complete the setup tasks in [Day 1 — Set Up Your Python Development Environment](https://abdijabarnurow72-lgtm.github.io/40-Days-of-Python-full-course/lessons.html).
 
 Create `submissions/day-01/hello.py`.
 
