@@ -5,11 +5,11 @@ The registration/login pages now read course content from the private Supabase S
 ## One-time administrator setup
 
 1. In Supabase, open **Project Settings → API Keys** (or **Settings → API**, depending on the dashboard).
-2. Copy the **Project URL** and the **service_role / secret key**. Never share the service-role key in a chat, commit, website file, or screenshot.
+2. Copy the **Project URL** and a privileged Storage upload key. Prefer the newer **secret key** beginning with `sb_secret_`; a legacy `service_role` JWT also works. Never share the service-role key in a chat, commit, website file, or screenshot.
 3. In GitHub, open this repository → **Settings → Secrets and variables → Actions**.
 4. Add two **Actions secrets**:
    - `SUPABASE_URL` = your Supabase Project URL.
-   - `SUPABASE_SERVICE_ROLE_KEY` = the service_role / secret key from Supabase.
+   - `SUPABASE_STORAGE_ADMIN_KEY` = the secret key (`sb_secret_...`) or legacy `service_role` JWT from Supabase.
 5. Open **Actions → Upload private course lessons → Run workflow**.
 6. Wait for the workflow to finish. It checks that there are exactly 40 lesson files, uploads them to the private bucket, downloads each uploaded object again, and compares its SHA-256 checksum with the source file.
 7. Only treat the migration as complete when the workflow reports that all 40 lessons were uploaded and verified.
