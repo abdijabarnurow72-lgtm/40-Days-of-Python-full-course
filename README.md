@@ -19,7 +19,7 @@ Read [GitHub Challenge Setup](README-CHALLENGE-SETUP.md) for instructions on for
 
 ## Automatic grading status
 
-The first autograded exercise is Day 2 (25 points). Other days require their own trusted tests to be written and validated before they can be marked as automatically graded. Scores shown by GitHub Actions are pull-request snapshots, not permanent transcripts.
+Days 1–40 each have a trusted five-test grading suite worth 25 points (1,000 points total). GitHub Actions checks learner submissions in pull requests. Scores shown by GitHub Actions are pull-request snapshots, not permanent transcripts. The test suites are verified with correct and deliberately incorrect sample submissions.
 
 ## Course score and certificates
 
