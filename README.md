@@ -74,5 +74,5 @@ The full lesson notes are stored in a private Supabase storage bucket and are de
 
 ---
 
-**Search topics:** free Python course, learn Python for beginners, 40 day Python challenge, Python programming exercises, Python projects for beginners, Python automatic grading, GitHub Python course, Python data analysis, NumPy and Pandas introduction.
+**Related topics:** beginner Python programming, 40-day coding challenges, Python exercises and projects, GitHub Actions autograding, introductory data analysis with NumPy and Pandas.
 
