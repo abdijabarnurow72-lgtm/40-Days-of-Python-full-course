@@ -46,7 +46,7 @@ class Day04Tests(unittest.TestCase):
     def test_edge_cases_and_validation(self):
         m = load_solution()
         self.assertIsNotNone(m)
-        self.assertEqual((type(p['age']),type(p['height']),type(p['name']),type(p['is_student'])),(int,float,str,bool))
+        p=m.build_profile(); self.assertEqual((type(p['age']),type(p['height']),type(p['name']),type(p['is_student'])),(int,float,str,bool))
 
 
 if __name__ == "__main__":
