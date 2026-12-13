@@ -210,6 +210,7 @@ const contentEl = document.getElementById("lessonContent");
 const signOutButton = document.getElementById("signOut");
 const previousButton = document.getElementById("previousLesson");
 const nextButton = document.getElementById("nextLesson");
+const assignmentLink = document.getElementById("assignmentLink");
 let currentLessonIndex = -1;
 
 function status(text, isError = false) {
@@ -238,6 +239,8 @@ function makeLessonButtons() {
 
 async function loadLesson(lesson, clickedButton) {
   currentLessonIndex = lessons.findIndex(item => item.file === lesson.file);
+  assignmentLink.href = "https://github.com/abdijabarnurow72-lgtm/40-Days-of-Python-full-course/blob/main/assignments/day-" + String(currentLessonIndex + 1).padStart(2, "0") + ".md";
+  assignmentLink.textContent = "Open " + lesson.day + " Assignment ↗";
   previousButton.disabled = currentLessonIndex <= 0;
   nextButton.disabled = currentLessonIndex < 0 || currentLessonIndex >= lessons.length - 1;
   listEl.querySelectorAll("button").forEach(button => button.classList.remove("active"));
