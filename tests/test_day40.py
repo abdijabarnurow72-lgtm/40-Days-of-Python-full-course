@@ -43,6 +43,7 @@ class Day40Tests(unittest.TestCase):
     @points(5)
     def test_edge_cases_and_validation(self):
         m = load_solution()
+        self.assertTrue((SOLUTION.parent / 'README.md').is_file(), 'Add README.md with project documentation')
         with self.assertRaises(ValueError): m.analyze_records([])
         with self.assertRaises(ValueError): m.analyze_records([{'name':'Bad','mark':120}])
 
