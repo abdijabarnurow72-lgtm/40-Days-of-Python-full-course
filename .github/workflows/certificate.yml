@@ -132,7 +132,7 @@ jobs:
               issued_at: new Date().toISOString(),
               grading_run_url: process.env.GRADING_RUN_URL
             });
-            fs.writeFileSync(file, JSON.stringify(register, null, 2) + "\\n");
+            fs.writeFileSync(file, JSON.stringify(register, null, 2) + "\n");
             const content = fs.readFileSync(file);
             const current = await github.rest.repos.getContent({
               owner: context.repo.owner, repo: context.repo.repo, path: file, ref: "main"
