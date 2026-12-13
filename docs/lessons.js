@@ -245,7 +245,7 @@ async function loadLesson(lesson, clickedButton) {
     heading.textContent = lesson.day + " — " + lesson.title;
     const note = document.createElement("p");
     note.className = "error";
-    note.textContent = "This lesson has not been uploaded to the private course bucket yet. The course administrator must complete the private lesson migration before learners can open it. Your login is working; the lesson file is not available in private storage yet.";
+    note.textContent = "This lesson is currently unavailable in private storage. Your login is working; please contact the course administrator.";
     contentEl.append(heading, note);
     status("Private lesson file not available: " + lesson.file, true);
     return;
