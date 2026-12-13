@@ -5,7 +5,7 @@ learning_goal = "Learn Python"
 book_price = 12.5
 quantity = 2
 
-total_cost = book_price * quantity
+total_cost = book_price + quantity
 
 savings = 1000
 savings += 500
