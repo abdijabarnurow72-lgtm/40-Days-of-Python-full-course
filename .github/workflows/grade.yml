@@ -1,63 +1,46 @@
 name: Python Challenge Autograding
-
 on:
   pull_request:
-    paths:
-      - "submissions/**"
-      - "tests/**"
-      - "grading/**"
-      - ".github/workflows/grade.yml"
-
+    paths: ["submissions/**","tests/**","grading/**",".github/workflows/grade.yml"]
 permissions:
   contents: read
-
 concurrency:
-  group: python-challenge-${{ github.event.pull_request.number }}
+  group: python-challenge-\${{ github.event.pull_request.number }}
   cancel-in-progress: true
-
 jobs:
   grade:
-    name: Grade learner submissions
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 8
     steps:
-      - name: Check out trusted course files
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.pull_request.base.sha }}
+          ref: \${{ github.event.pull_request.base.sha }}
           path: course
           persist-credentials: false
-
-      - name: Check out learner submission
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
         with:
-          repository: ${{ github.event.pull_request.head.repo.full_name }}
-          ref: ${{ github.event.pull_request.head.sha }}
+          repository: \${{ github.event.pull_request.head.repo.full_name }}
+          ref: \${{ github.event.pull_request.head.sha }}
           path: learner
           persist-credentials: false
-
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-
-      - name: Install data-science grading dependencies
+      - name: Install grading dependencies
         working-directory: course
         run: python -m pip install -r grading/requirements.txt
-
-      - name: Run trusted tests against learner files
+      - name: Run trusted grader
         working-directory: course
         env:
-          LEARNER_DIR: ${{ github.workspace }}/learner
-          PYTHONPATH: ${{ github.workspace }}/course
+          LEARNER_DIR: \${{ github.workspace }}/learner
+          PYTHONPATH: \${{ github.workspace }}/course
           MPLBACKEND: Agg
-        run: |
-          if [ ! -f grading/grade.py ] || [ ! -d tests ]; then
-            {
-              echo "## Autograding bootstrap"
-              echo "This pull request adds the trusted grader for the first time. The base branch does not contain it yet."
-              echo "After this setup pull request is merged, subsequent learner pull requests will be graded normally."
-            } >> "$GITHUB_STEP_SUMMARY"
-            exit 0
-          fi
-          python grading/grade.py
+        run: python grading/grade.py
+      - name: Upload machine-readable score
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: grade-result
+          path: course/grade-result.json
+          if-no-files-found: warn
+          retention-days: 30

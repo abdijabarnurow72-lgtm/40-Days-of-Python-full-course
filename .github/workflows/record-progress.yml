@@ -1,0 +1,54 @@
+name: Record verified student progress
+on:
+  pull_request_target:
+    types: [closed]
+permissions:
+  actions: read
+  contents: write
+  pull-requests: read
+jobs:
+  record:
+    if: \${{ github.event.pull_request.merged == true }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Find successful grading run for merged commit
+        id: run
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const sha = context.payload.pull_request.head.sha;
+            const {data} = await github.rest.actions.listWorkflowRuns({
+              owner: context.repo.owner, repo: context.repo.repo,
+              workflow_id: "grade.yml", head_sha: sha, status: "success", per_page: 20
+            });
+            const run = data.workflow_runs.find(r => r.event === "pull_request" && r.conclusion === "success");
+            if (!run) core.setFailed("No successful trusted grading run for this merged commit.");
+            else core.setOutput("run_id", String(run.id));
+      - name: Download trusted grading result
+        if: \${{ steps.run.outputs.run_id != '' }}
+        uses: actions/download-artifact@v4
+        with:
+          name: grade-result
+          path: grade-result
+          run-id: \${{ steps.run.outputs.run_id }}
+          github-token: \${{ secrets.GITHUB_TOKEN }}
+          repository: \${{ github.repository }}
+      - name: Check out official records
+        if: \${{ steps.run.outputs.run_id != '' }}
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Update gradebook
+        if: \${{ steps.run.outputs.run_id != '' }}
+        env:
+          PR_NUMBER: \${{ github.event.pull_request.number }}
+          PR_AUTHOR: \${{ github.event.pull_request.user.login }}
+          PR_URL: \${{ github.event.pull_request.html_url }}
+          HEAD_SHA: \${{ github.event.pull_request.head.sha }}
+          GRADING_RUN_ID: \${{ steps.run.outputs.run_id }}
+        run: |
+          python grading/record_progress.py grade-result/grade-result.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data/students.json
+          git diff --cached --quiet || (git commit -m "Record verified learner progress" && git push)
