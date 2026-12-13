@@ -1,42 +1,78 @@
-# 40 Days of Python — Complete Learning Challenge
+# Free 40 Days of Python Course — Beginner to Practical Python Projects
 
-Welcome to this free, practical Python course. It is designed to guide learners from Python fundamentals toward programming, automation, and introductory data analysis.
+**Learn Python online for free with a structured 40-day Python course, hands-on exercises, GitHub submissions, automatic grading, progress tracking, and a verifiable certificate of completion.**
 
-## Course lessons and student registration
+Start here: **[Register for the free 40 Days of Python course](https://abdijabarnurow72-lgtm.github.io/40-Days-of-Python-full-course/auth.html)**
 
-Use the [student access page](https://abdijabarnurow72-lgtm.github.io/40-Days-of-Python-full-course/auth.html) to create an account or log in. After confirming your email, open the protected [course lessons page](https://abdijabarnurow72-lgtm.github.io/40-Days-of-Python-full-course/lessons.html).
+This is a practical, beginner-friendly Python learning challenge. It takes learners from Python setup and programming fundamentals through functions, object-oriented programming, file handling, APIs, databases, testing, NumPy, Pandas, and introductory data analysis.
 
-Lesson content is served from the private Supabase `course-lessons` storage bucket after the administrator completes and verifies the private lesson migration. See [Private lesson migration](PRIVATE-LESSON-MIGRATION.md) for the one-time administrator setup.
+## Start learning — three simple steps
 
-## Join the challenge
+1. **Register for free.** Open the [student registration page](https://abdijabarnurow72-lgtm.github.io/40-Days-of-Python-full-course/auth.html), create your account, and confirm your email address.
+2. **Study and practise.** Sign in to the [private course lessons](https://abdijabarnurow72-lgtm.github.io/40-Days-of-Python-full-course/lessons.html), follow the 40-day learning path, complete each exercise, and submit your Python work through GitHub pull requests for automatic grading.
+3. **Complete the challenge and receive your certificate.** Earn the full **1,000/1,000 points** across 40 days. After the course maintainer verifies your final grading result, a PDF certificate is issued, its ID is added to the public verification register, and a public GitHub certificate announcement is published.
 
-Read [GitHub Challenge Setup](README-CHALLENGE-SETUP.md) for instructions on forking the repository, submitting assignments, and receiving automated feedback.
+**[Register now — free Python course](https://abdijabarnurow72-lgtm.github.io/40-Days-of-Python-full-course/auth.html)** · **[View the student dashboard and leaderboard](https://abdijabarnurow72-lgtm.github.io/40-Days-of-Python-full-course/)** · **[Verify a certificate](https://abdijabarnurow72-lgtm.github.io/40-Days-of-Python-full-course/#verify)**
 
-## Automatic grading status
+## What you will learn
 
-Days 1–40 each have a trusted five-test grading suite worth 25 points (1,000 points total). GitHub Actions checks learner submissions in pull requests. Scores shown by GitHub Actions are pull-request snapshots, not permanent transcripts. The test suites are verified with correct and deliberately incorrect sample submissions.
+- Python installation, setup, syntax, comments, variables, data types, and operators
+- Strings, user input, conditionals, loops, and problem-solving
+- Lists, tuples, sets, dictionaries, and functions
+- Modules, file handling, exceptions, debugging, and clean code
+- Object-oriented Python: classes, objects, inheritance, encapsulation, and polymorphism
+- Iterators, generators, comprehensions, lambda, map, and filter
+- Virtual environments, packages, JSON, CSV, APIs, and HTTP
+- SQLite databases, testing, type hints, logging, and project structure
+- NumPy, Pandas, data analysis, and visualization
+- Practical mini-projects and a final assessment
 
-## Points and certificates
+## Course features
 
-The course awards up to 25 points per day (1,000 points total). See [Points, achievements and certificates](POINTS-AND-CERTIFICATES.md) for the scoring rules and certificate process. The maintainer-approved [Issue course certificate workflow](.github/workflows/certificate.yml) creates a PDF artifact only after verified completion with 1,000/1,000 points. Certificates from this independent learning challenge are not academic accreditation or a professional qualification.
+| Feature | What learners get |
+|---|---|
+| Cost | Free registration and course access |
+| Duration | 40 days of structured learning |
+| Practice | Daily exercises and practical Python projects |
+| Assessment | GitHub Actions automatic grading |
+| Points | 25 points per day; 1,000 points maximum |
+| Progress | Public leaderboard, student profiles, and progress dashboard |
+| Certificate | Maintainer-verified PDF certificate after 1,000/1,000 |
+| Verification | Public certificate ID lookup and announcement |
 
-## Contributing
+## How automatic grading works
 
-Learners should submit work through their own fork and pull request. Do not push learner submissions directly to the official `main` branch.
+Fork this repository, follow the [GitHub challenge setup guide](README-CHALLENGE-SETUP.md), and submit your work in the required `submissions/day-XX/` folders through a pull request. GitHub Actions runs trusted tests against your submission and reports the score. Keep your completed day folders in your submission branch when you submit later work so the final assessment can verify the full course.
+
+Each day is worth 25 points, divided into five checks worth 5 points each. The official gradebook records verified scores after qualifying submissions are merged. A pull-request score is a snapshot; it is not by itself a permanent certificate or transcript.
+
+## Certificate and public announcement
+
+A certificate is awarded only after all 40 days are verified with **1,000/1,000 points and 200/200 passing checks**. The maintainer runs the official certificate workflow, which independently checks the grading artifact before generating the PDF. The certificate ID is added to [the public certificate register](https://abdijabarnurow72-lgtm.github.io/40-Days-of-Python-full-course/#verify), and a public GitHub announcement is created so the achievement can be celebrated and verified.
+
+The certificate and announcement display the learner's name, GitHub username, score, and certificate ID publicly. Register only if you are comfortable with those details being public when you complete the challenge. This is an independent learning challenge certificate, not academic accreditation or a professional qualification.
+
+Read the full [points and certificate rules](POINTS-AND-CERTIFICATES.md).
 
 ## Student dashboard
 
-The public [40 Days of Python student dashboard](https://abdijabarnurow72-lgtm.github.io/40-Days-of-Python-full-course/) provides a verified learner leaderboard, individual profiles, daily score tracking, topic-level strengths and improvement areas, recent submission activity, and certificate-ID verification.
+Visit the [40 Days of Python student dashboard](https://abdijabarnurow72-lgtm.github.io/40-Days-of-Python-full-course/) to explore verified learner progress, leaderboard rankings, profiles, day-by-day scores, strengths, improvement areas, and certificate verification.
 
-Verified points are recorded after a learner's graded pull request is merged. The gradebook keeps the best score for each day, so retries do not inflate totals. The dashboard is public: GitHub usernames, public submission links, scores, and activity dates are visible to visitors. Do not submit private or sensitive information.
+The dashboard is public. GitHub usernames, public submission links, scores, and activity dates may be visible. Do not submit private or sensitive information.
 
-The dashboard is deployed from the `docs/` folder by GitHub Actions. If the first deployment reports that Pages is not enabled, open **Settings → Pages** in this repository, set **Build and deployment → Source** to **GitHub Actions**, save, then rerun the **Deploy student dashboard to GitHub Pages** workflow.
+## Course lesson privacy
 
-## How student records work
+The full lesson notes are stored in a private Supabase storage bucket and are delivered to signed-in learners with confirmed email addresses. The public GitHub repository contains the course overview, exercises, grading framework, and platform code—not the private lesson notes.
 
-- GitHub username is the learner account key.
-- A verified merged submission records the grading run, score, day attempts, and timestamp.
-- Cumulative points use each day's best verified score (maximum 25 per day).
-- Topic strengths are days scoring at least 20/25; improvement areas are days below 20/25. Missing days are not treated as failures.
-- Certificate IDs are added to `docs/data/certificates.json` when the maintainer issues a certificate. Use the dashboard's verification tab to check an ID.
-- This is a public learning-progress record, not a private student-information system or formal academic assessment.
+## Join the challenge
+
+- [Create your free student account](https://abdijabarnurow72-lgtm.github.io/40-Days-of-Python-full-course/auth.html)
+- [Open the course lessons](https://abdijabarnurow72-lgtm.github.io/40-Days-of-Python-full-course/lessons.html)
+- [Read the GitHub submission guide](README-CHALLENGE-SETUP.md)
+- [View the leaderboard and student profiles](https://abdijabarnurow72-lgtm.github.io/40-Days-of-Python-full-course/)
+- [Read the scoring and certificate policy](POINTS-AND-CERTIFICATES.md)
+
+---
+
+**Search topics:** free Python course, learn Python for beginners, 40 day Python challenge, Python programming exercises, Python projects for beginners, Python automatic grading, GitHub Python course, Python data analysis, NumPy and Pandas introduction.
+
