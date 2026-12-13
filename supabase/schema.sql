@@ -83,15 +83,29 @@ drop policy if exists "Learners can verify certificates" on public.certificates;
 create policy "Learners can verify certificates"
 on public.certificates for select to authenticated using (true);
 
--- Public-safe leaderboard: only username/display name and total points are exposed.
-create or replace view public.leaderboard
-with (security_invoker = true) as
-select p.id, coalesce(p.username, p.display_name) as learner,
-       coalesce(sum(sp.best_points), 0)::int as total_points,
-       count(*) filter (where sp.best_points = 25)::int as completed_days
-from public.profiles p
-left join public.student_progress sp on sp.user_id = p.id
-group by p.id, p.username, p.display_name;
+-- Safe leaderboard RPC: exposes only public learner labels and aggregate scores.
+-- SECURITY DEFINER allows the aggregate to include all learners despite per-user
+-- progress RLS. It returns no email addresses or private activity.
+create or replace function public.get_leaderboard()
+returns table (learner_id uuid, learner text, total_points int, completed_days int)
+language sql
+stable
+security definer
+set search_path = ''
+as $
+  select p.id,
+         coalesce(p.username, p.display_name),
+         coalesce(sum(sp.best_points), 0)::int,
+         count(*) filter (where sp.best_points = 25)::int
+  from public.profiles p
+  left join public.student_progress sp on sp.user_id = p.id
+  where auth.uid() is not null
+  group by p.id, p.username, p.display_name
+  order by coalesce(sum(sp.best_points), 0) desc, coalesce(p.username, p.display_name) asc
+  limit 100;
+$;
+revoke all on function public.get_leaderboard() from public;
+grant execute on function public.get_leaderboard() to authenticated;
 
 -- Private lesson bucket. Upload the lesson Markdown/PDF files here using the
 -- Supabase Storage dashboard. Do not leave protected lesson copies in public GitHub.
