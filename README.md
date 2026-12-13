@@ -14,6 +14,8 @@ This is a practical, beginner-friendly Python learning challenge. It takes learn
 
 **[Register now — free Python course](https://abdijabarnurow72-lgtm.github.io/40-Days-of-Python-full-course/auth.html)** · **[View the student dashboard and leaderboard](https://abdijabarnurow72-lgtm.github.io/40-Days-of-Python-full-course/)** · **[Verify a certificate](https://abdijabarnurow72-lgtm.github.io/40-Days-of-Python-full-course/#verify)**
 
+Read the public [Python starter guide](https://abdijabarnurow72-lgtm.github.io/40-Days-of-Python-full-course/python-starter-guide.html) for a free introduction before registering. See [optional learning resources](https://abdijabarnurow72-lgtm.github.io/40-Days-of-Python-full-course/resources.html) and [sponsorship opportunities](https://abdijabarnurow72-lgtm.github.io/40-Days-of-Python-full-course/sponsorship.html).
+
 ## What you will learn
 
 - Python installation, setup, syntax, comments, variables, data types, and operators
