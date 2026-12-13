@@ -19,6 +19,12 @@ on:
       - "grading/record_progress.py"
       - "platform_tests/**"
       - "docs/index.html"
+      - "docs/auth.html"
+      - "docs/auth.js"
+      - "docs/lessons.html"
+      - "docs/lessons.js"
+      - "scripts/upload_private_lessons.py"
+      - ".github/workflows/upload-private-lessons.yml"
       - ".github/workflows/platform-tests.yml"
 
 permissions:
