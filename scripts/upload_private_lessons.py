@@ -7,12 +7,22 @@ import os
 import sys
 from pathlib import Path
 from urllib.error import HTTPError, URLError
-from urllib.parse import quote
+from urllib.parse import quote, urlsplit, urlunsplit
 from urllib.request import Request, urlopen
 
 BUCKET = "course-lessons"
 EXPECTED_LESSONS = 40
-BASE_URL = os.environ.get("SUPABASE_URL", "").rstrip("/")
+RAW_BASE_URL = os.environ.get("SUPABASE_URL", "").strip().rstrip("/")
+# The Data API screen may provide the REST endpoint ending in /rest/v1.
+# Storage needs the project root, so normalize that common input safely.
+if RAW_BASE_URL:
+    parsed_base = urlsplit(RAW_BASE_URL)
+    if parsed_base.path.rstrip("/") in ("", "/rest/v1"):
+        BASE_URL = urlunsplit((parsed_base.scheme, parsed_base.netloc, "", "", "")).rstrip("/")
+    else:
+        BASE_URL = RAW_BASE_URL
+else:
+    BASE_URL = ""
 ADMIN_KEY = os.environ.get("SUPABASE_STORAGE_ADMIN_KEY", "").strip()
 
 
