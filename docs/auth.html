@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Create an account or sign in to the 40 Days of Python course.">
+  <title>Student Access | 40 Days of Python</title>
+  <style>
+    :root{color-scheme:dark;--bg:#091321;--panel:#122238;--panel2:#182c46;--line:#2d4664;--text:#edf4ff;--muted:#adbed3;--accent:#65d4e4;--good:#8ce0b4;--bad:#ffaaaa}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at top,#17314d 0,#091321 55%);color:var(--text);font:16px/1.55 system-ui,Arial,sans-serif;display:grid;place-items:center;padding:22px}
+    main{width:min(100%,520px)}.brand{margin-bottom:20px}.brand a{color:var(--accent);text-decoration:none}.card{background:rgba(18,34,56,.97);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,5vw,34px);box-shadow:0 18px 60px #0005}
+    h1{font-size:clamp(26px,6vw,35px);margin:0 0 8px}.muted{color:var(--muted)}.tabs{display:flex;gap:8px;margin:22px 0}.tabs button,button{font:inherit;border:1px solid var(--line);border-radius:10px;padding:11px 14px;background:var(--panel2);color:var(--text);cursor:pointer}.tabs button[aria-selected=true]{border-color:var(--accent);color:var(--accent)}form{display:grid;gap:12px}label{font-weight:650;font-size:14px}input{width:100%;padding:13px;border:1px solid var(--line);border-radius:10px;background:#0b192a;color:white;font:inherit}input:focus{outline:2px solid var(--accent);outline-offset:1px}.primary{width:100%;background:var(--accent);color:#071522;border:0;font-weight:750;margin-top:5px}.message{margin-top:16px;padding:12px;border-radius:10px;background:#0b192a;color:var(--muted);white-space:pre-wrap}.message.good{color:var(--good)}.message.bad{color:var(--bad)}.hidden{display:none!important}.links{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:18px}.links a{color:var(--accent)}small{color:var(--muted)}button:disabled{opacity:.6;cursor:wait}
+  </style>
+</head>
+<body>
+<main>
+  <div class="brand"><a href="./index.html">← 40 Days of Python</a></div>
+  <section class="card">
+    <h1>Student access</h1>
+    <p class="muted">Create your free learner account or sign in to open the course lessons.</p>
+    <div class="tabs" role="tablist" aria-label="Account action">
+      <button id="loginTab" type="button" role="tab" aria-selected="true">Log in</button>
+      <button id="signupTab" type="button" role="tab" aria-selected="false">Create account</button>
+    </div>
+    <form id="loginForm">
+      <div><label for="loginEmail">Email address</label><input id="loginEmail" type="email" autocomplete="email" required></div>
+      <div><label for="loginPassword">Password</label><input id="loginPassword" type="password" autocomplete="current-password" required></div>
+      <button class="primary" type="submit">Log in</button>
+    </form>
+    <form id="signupForm" class="hidden">
+      <div><label for="displayName">Full name or display name</label><input id="displayName" maxlength="80" autocomplete="name" required></div>
+      <div><label for="username">Username (3–24 letters, numbers or underscores)</label><input id="username" minlength="3" maxlength="24" pattern="[A-Za-z0-9_]{3,24}" autocomplete="username" required></div>
+      <div><label for="signupEmail">Email address</label><input id="signupEmail" type="email" autocomplete="email" required></div>
+      <div><label for="signupPassword">Create password (at least 8 characters)</label><input id="signupPassword" type="password" minlength="8" autocomplete="new-password" required></div>
+      <button class="primary" type="submit">Create free account</button>
+      <small>We will send a confirmation email. Verify your email before logging in.</small>
+    </form>
+    <div id="message" class="message" role="status" aria-live="polite">Checking your sign-in status…</div>
+    <div class="links"><a href="./index.html">Student dashboard</a><a href="./lessons.html">Course lessons</a></div>
+  </section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="./supabase-config.js"></script>
+<script src="./auth.js"></script>
+</body>
+</html>
