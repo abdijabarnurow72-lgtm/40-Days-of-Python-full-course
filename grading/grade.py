@@ -67,7 +67,8 @@ def write_summary(result):
     lines = [
         "## Python Challenge — Automatic grading",
         "",
-        f"**Points earned on submitted and tested work: {result.earned}/{result.available}**",
+        f"**Points earned: {result.earned}/{result.available}**",
+        f"**Progress against the full course: {result.earned}/1000 ({(result.earned / 1000) * 100:.1f}%)**",
         "",
         "| Test | Result | Earned | Available |",
         "|---|---|---:|---:|",
