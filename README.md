@@ -76,3 +76,13 @@ The full lesson notes are stored in a private Supabase storage bucket and are de
 
 **Related topics:** beginner Python programming, 40-day coding challenges, Python exercises and projects, GitHub Actions autograding, introductory data analysis with NumPy and Pandas.
 
+## Keeping the course free
+
+The core 40-day course remains free: registration, private lessons, assignments, submissions, automatic grading, progress tracking, and the standard completion process do not require payment. Optional advertising, clearly disclosed affiliate recommendations, and sponsorships may help support hosting and maintenance. They never affect learner scores, certificates, or access to lessons.
+
+- [About the project](https://abdijabarnurow72-lgtm.github.io/40-Days-of-Python-full-course/about.html)
+- [Optional learning resources and affiliate disclosure](https://abdijabarnurow72-lgtm.github.io/40-Days-of-Python-full-course/resources.html)
+- [Sponsorship information](https://abdijabarnurow72-lgtm.github.io/40-Days-of-Python-full-course/sponsorship.html)
+- [Privacy policy](https://abdijabarnurow72-lgtm.github.io/40-Days-of-Python-full-course/privacy.html)
+
+Advertising and affiliate links are not active until the relevant accounts and approved publisher/partner links are configured. No ad clicks or purchases are required to support or complete the course.
