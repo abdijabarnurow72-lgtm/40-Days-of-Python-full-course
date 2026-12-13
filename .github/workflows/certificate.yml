@@ -237,6 +237,7 @@ jobs:
               "",
               "[Verify this certificate](" + verifyUrl + ")",
               "[View the successful grading run](" + process.env.GRADING_RUN_URL + ")",
+              "[Open the certificate workflow run and download the PDF artifact](" + context.serverUrl + "/" + context.repo.owner + "/" + context.repo.repo + "/actions/runs/" + context.runId + ")",
               "",
               "This is an independent learning challenge certificate, not academic accreditation or a professional qualification."
             ].join("\n");
