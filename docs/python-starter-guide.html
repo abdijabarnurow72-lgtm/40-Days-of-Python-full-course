@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A practical free Python starter guide: understand Python, install it, write your first program, practise core concepts, and continue with a 40-day learning plan.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://abdijabarnurow72-lgtm.github.io/40-Days-of-Python-full-course/python-starter-guide.html">
+<title>Python Starter Guide: Learn Python Step by Step for Free</title>
+<style>
+:root{color-scheme:dark;--bg:#091321;--panel:#122238;--line:#2d4664;--text:#edf4ff;--muted:#adbed3;--accent:#65d4e4;--code:#07101c}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.75 system-ui,Arial}header,main,footer{max-width:900px;margin:auto;padding:22px 18px}header{border-bottom:1px solid var(--line)}a{color:var(--accent)}h1{font-size:clamp(28px,5vw,40px);line-height:1.2}h2{margin-top:32px}p,li{color:#d5e1f0}pre{overflow:auto;background:var(--code);border:1px solid var(--line);border-radius:10px;padding:16px}code{font-family:ui-monospace,Consolas,monospace}.callout{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;margin:20px 0}footer{border-top:1px solid var(--line);color:var(--muted)}
+</style>
+</head>
+<body>
+<header><a href="./index.html">← 40 Days of Python</a><h1>Python Starter Guide: Learn Python Step by Step</h1><p>A practical introduction for complete beginners, with examples you can try yourself.</p></header>
+<main>
+<p>Python is a general-purpose programming language used in automation, web development, scientific computing, data analysis, artificial intelligence, and many other fields. It is popular with beginners because its syntax is designed to be readable, but it is also powerful enough for large professional projects.</p>
+<div class="callout"><strong>Learning principle:</strong> Do not only read code. Type each example, run it, change it, and explain what happened in your own words.</div>
+<h2>1. Install Python and choose an editor</h2>
+<p>Download Python from the <a href="https://www.python.org/downloads/" target="_blank" rel="noopener">official Python website</a>. During installation on Windows, enable the option that adds Python to PATH. You can write Python in a simple text editor, Visual Studio Code, or another editor you prefer. Use the official <a href="https://docs.python.org/3/tutorial/" target="_blank" rel="noopener">Python tutorial</a> as a reference.</p>
+<p>After installation, open a terminal and check the version:</p>
+<pre><code>python --version</code></pre>
+<p>Some systems use <code>python3 --version</code>. If a version number appears, Python is available from your terminal.</p>
+<h2>2. Write your first Python program</h2>
+<p>Create a file named <code>hello.py</code> and enter:</p>
+<pre><code>print("Hello, Python!")
+print("I am learning to program.")</code></pre>
+<p>Run it from the folder containing the file:</p>
+<pre><code>python hello.py</code></pre>
+<p><code>print()</code> displays information. Python executes statements in order, from top to bottom.</p>
+<h2>3. Learn variables and data types</h2>
+<p>A variable is a name that refers to a value. Python commonly uses integers, floating-point numbers, strings, and Boolean values.</p>
+<pre><code>student_name = "Amina"
+age = 20
+average_score = 84.5
+is_enrolled = True
+
+print(student_name)
+print(age)
+print(type(average_score))
+print(is_enrolled)</code></pre>
+<p>Choose meaningful variable names. A name such as <code>average_score</code> is easier to understand later than a short name such as <code>x</code>.</p>
+<h2>4. Work with input and calculations</h2>
+<p>The <code>input()</code> function reads text entered by a user. Convert that text when you need a number.</p>
+<pre><code>name = input("What is your name? ")
+age_text = input("How old are you? ")
+
+age = int(age_text)
+next_year = age + 1
+
+print("Hello,", name)
+print("Next year you will be", next_year)</code></pre>
+<p>Common conversion functions include <code>int()</code>, <code>float()</code>, and <code>str()</code>. Remember that user input may be invalid, so later you should learn how to handle errors safely.</p>
+<h2>5. Make decisions with conditions</h2>
+<p>An <code>if</code> statement lets a program choose what to do based on a condition.</p>
+<pre><code>score = 72
+
+if score >= 50:
+    print("Pass")
+else:
+    print("Keep practising")</code></pre>
+<p>Python uses indentation to show which statements belong inside a block. Be consistent with indentation, normally four spaces.</p>
+<h2>6. Repeat work with loops</h2>
+<p>A <code>for</code> loop is useful when you know what sequence you want to process. A <code>while</code> loop repeats while its condition remains true.</p>
+<pre><code>for day in range(1, 6):
+    print("Practice day", day)
+
+count = 3
+while count > 0:
+    print(count)
+    count -= 1
+print("Start!")</code></pre>
+<h2>7. Organise code with collections and functions</h2>
+<p>Lists store ordered collections. Dictionaries store values using keys. Functions let you name and reuse a task.</p>
+<pre><code>marks = [70, 82, 91]
+student = {"name": "Amina", "course": "Python"}
+
+def calculate_average(numbers):
+    return sum(numbers) / len(numbers)
+
+print(student["name"])
+print(calculate_average(marks))</code></pre>
+<p>As your programs grow, learn tuples, sets, modules, file handling, exceptions, classes, and testing. These concepts help you build programs that are easier to maintain.</p>
+<h2>8. Practise with small projects</h2>
+<ul><li>A calculator that performs addition, subtraction, multiplication, and division.</li><li>A student marks program that calculates totals, averages, and grades.</li><li>An expense tracker that records spending and calculates totals.</li><li>A quiz program that asks questions and keeps score.</li><li>A simple CSV analysis that reads a dataset and summarises its values.</li></ul>
+<p>Start with a small version. Then add input validation, functions, clear output, and tests. A finished small project teaches more than a large project copied without understanding.</p>
+<h2>9. Use Git and GitHub to track your learning</h2>
+<p>Git records changes to your code. GitHub hosts repositories online and makes it easier to share work, collaborate, and submit projects. Keep each project in a clear folder, write a useful README, and avoid uploading passwords or API keys.</p>
+<h2>10. Continue with a structured learning path</h2>
+<p>A sensible progression is: setup and syntax; variables and data types; conditions and loops; collections; functions; modules and files; exceptions and debugging; object-oriented programming; packages and APIs; databases; testing; and finally data analysis with NumPy and Pandas.</p>
+<div class="callout"><h2>Continue with the free 40-day course</h2><p>The 40 Days of Python challenge provides structured lessons, daily exercises, practical projects, GitHub submissions, automatic grading, progress tracking, and a certificate after verified completion. Registration and the standard learning experience are free.</p><p><a href="./auth.html">Register for free</a> · <a href="./about.html">About the course</a> · <a href="./resources.html">More learning resources</a></p></div>
+<h2>Further official references</h2>
+<ul><li><a href="https://docs.python.org/3/tutorial/" target="_blank" rel="noopener">The Python Tutorial</a></li><li><a href="https://docs.python.org/3/library/" target="_blank" rel="noopener">Python Standard Library</a></li><li><a href="https://docs.github.com/en/get-started" target="_blank" rel="noopener">GitHub: Getting started</a></li><li><a href="https://pandas.pydata.org/docs/getting_started/" target="_blank" rel="noopener">Pandas: Getting started</a></li><li><a href="https://numpy.org/learn/" target="_blank" rel="noopener">NumPy: Learn</a></li></ul>
+</main>
+<footer>Free learning guide · <a href="./privacy.html">Privacy</a> · <a href="./sponsorship.html">Sponsorship</a> · <a href="./index.html">Dashboard</a></footer>
+<script src="./ads.js"></script>
+</body></html>
