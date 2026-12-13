@@ -37,12 +37,12 @@ def main():
         x["earned"]+=row["earned"]; x["available"]+=row["available"]; x["checks"].append(row)
         key={"PASS":"passed","FAIL":"failed","ERROR":"errors","SKIP":"skipped"}[row["status"]]; x[key]+=1
     payload={"schema_version":1,"earned":r.earned,"available":r.available,"tests_run":r.testsRun,
-      "passed":len(r.successes),"failed":len(r.failures),"errors":len(r.errors),"skipped":len(r.skipped),"days":days}
+      "passed":sum(1 for row in r.rows if row['status']=='PASS'),"failed":len(r.failures),"errors":len(r.errors),"skipped":len(r.skipped),"days":days}
     Path("grade-result.json").write_text(json.dumps(payload,indent=2)+"\n",encoding="utf-8")
     lines=["## Python Challenge — Automatic grading","",f"**Points earned: {r.earned}/{r.available}**",
       f"**Progress against full course: {r.earned}/1000 ({r.earned/10:.1f}%)**","","| Day | Earned | Available | Passed | Failed | Errors |","|---:|---:|---:|---:|---:|---:|"]
     for d,x in sorted(days.items(),key=lambda z:int(z[0])): lines.append(f"| {d} | {x['earned']} | {x['available']} | {x['passed']} | {x['failed']} | {x['errors']} |")
-    lines += ["",f"- Passed: {len(r.successes)}",f"- Failed: {len(r.failures)}",f"- Errors: {len(r.errors)}",f"- Skipped: {len(r.skipped)}",
+    lines += ["",f"- Passed: {sum(1 for row in r.rows if row['status']=='PASS')}",f"- Failed: {len(r.failures)}",f"- Errors: {len(r.errors)}",f"- Skipped: {len(r.skipped)}",
       "","> This is a submission snapshot. Permanent points are recorded only after the pull request is merged."]
     out="\n".join(lines)+"\n"; summary=os.environ.get("GITHUB_STEP_SUMMARY")
     if summary:
