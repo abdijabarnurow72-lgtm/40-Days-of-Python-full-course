@@ -1,0 +1,108 @@
+name: Issue course certificate
+
+on:
+  workflow_dispatch:
+    inputs:
+      learner_name:
+        description: Full name to print on the certificate
+        required: true
+        type: string
+      github_username:
+        description: Learner's GitHub username
+        required: true
+        type: string
+      verified_score:
+        description: Verified score (must be 1000)
+        required: true
+        type: number
+      grading_run_url:
+        description: Link to the successful 200-test grading run
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  certificate:
+    if: github.actor == github.repository_owner && inputs.verified_score == 1000
+    runs-on: ubuntu-latest
+    steps:
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install PDF generator
+        run: python -m pip install reportlab
+
+      - name: Generate verified completion certificate
+        env:
+          LEARNER_NAME: ${{ inputs.learner_name }}
+          GITHUB_USERNAME: ${{ inputs.github_username }}
+          VERIFIED_SCORE: ${{ inputs.verified_score }}
+          GRADING_RUN_URL: ${{ inputs.grading_run_url }}
+          REPOSITORY: ${{ github.repository }}
+          RUN_NUMBER: ${{ github.run_number }}
+        run: |
+          python - <<'PY'
+          import os
+          from datetime import datetime, timezone
+          from reportlab.lib.pagesizes import landscape, A4
+          from reportlab.lib import colors
+          from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
+          from reportlab.lib.enums import TA_CENTER
+          from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, HRFlowable
+          from reportlab.lib.units import mm
+
+          name = os.environ["LEARNER_NAME"].strip()
+          username = os.environ["GITHUB_USERNAME"].strip().lstrip("@")
+          score = int(os.environ["VERIFIED_SCORE"])
+          run_url = os.environ["GRADING_RUN_URL"].strip()
+          if not name or not username or score != 1000 or not run_url.startswith("https://github.com/"):
+              raise SystemExit("Invalid certificate details or verification URL.")
+
+          styles = getSampleStyleSheet()
+          title = ParagraphStyle("CertTitle", parent=styles["Title"], fontName="Helvetica-Bold",
+                                 fontSize=28, leading=34, alignment=TA_CENTER, textColor=colors.HexColor("#12345A"))
+          subtitle = ParagraphStyle("CertSubtitle", parent=styles["Normal"], fontSize=13,
+                                    leading=19, alignment=TA_CENTER)
+          learner = ParagraphStyle("Learner", parent=styles["Title"], fontName="Helvetica-Bold",
+                                   fontSize=25, leading=32, alignment=TA_CENTER, textColor=colors.HexColor("#176B87"))
+          body = ParagraphStyle("BodyCenter", parent=styles["Normal"], fontSize=12,
+                                leading=18, alignment=TA_CENTER)
+          doc = SimpleDocTemplate("40-days-python-certificate.pdf", pagesize=landscape(A4),
+                                  rightMargin=25*mm, leftMargin=25*mm, topMargin=18*mm, bottomMargin=18*mm)
+          story = [
+              Spacer(1, 8*mm),
+              Paragraph("CERTIFICATE OF COMPLETION", title),
+              Spacer(1, 5*mm),
+              HRFlowable(width="70%", thickness=1.5, color=colors.HexColor("#176B87"), hAlign="CENTER"),
+              Spacer(1, 8*mm),
+              Paragraph("This certificate is proudly presented to", subtitle),
+              Spacer(1, 4*mm),
+              Paragraph(name.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;"), learner),
+              Spacer(1, 4*mm),
+              Paragraph(f"GitHub: @{username}", body),
+              Spacer(1, 5*mm),
+              Paragraph("for successfully completing the independent 40 Days of Python Learning Challenge.", body),
+              Spacer(1, 3*mm),
+              Paragraph("<b>Verified course score: 1,000 / 1,000 points</b>", body),
+              Spacer(1, 8*mm),
+              Paragraph(f"Issued: {datetime.now(timezone.utc).strftime('%d %B %Y')}  |  Certificate ID: PY40-{os.environ['RUN_NUMBER']}", body),
+              Spacer(1, 3*mm),
+              Paragraph(f"Verification: {run_url}", ParagraphStyle("URL", parent=body, fontSize=8)),
+              Spacer(1, 4*mm),
+              Paragraph("Independent learning challenge certificate — not academic accreditation or a professional qualification.", 
+                        ParagraphStyle("Disclaimer", parent=body, fontSize=8, textColor=colors.HexColor("#555555"))),
+          ]
+          doc.build(story)
+          PY
+
+      - name: Upload certificate PDF
+        uses: actions/upload-artifact@v4
+        with:
+          name: 40-days-python-certificate
+          path: 40-days-python-certificate.pdf
+          if-no-files-found: error
+          retention-days: 90
