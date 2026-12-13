@@ -23,6 +23,7 @@ on:
 permissions:
   actions: read
   contents: write
+  issues: write
   pull-requests: read
 
 jobs:
@@ -243,6 +244,5 @@ jobs:
               owner: context.repo.owner,
               repo: context.repo.repo,
               title,
-              body,
-              labels: ["certificate", "achievement"]
+              body
             });
