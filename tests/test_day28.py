@@ -38,7 +38,9 @@ class Day28Tests(unittest.TestCase):
     @points(5)
     def test_core_requirement_two(self):
         m = load_solution()
-        self.assertEqual(m.apply_tax([100,200],0.16),[116,232])
+        self.assertEqual(len(m.apply_tax([100,200],0.16)),2)
+        self.assertAlmostEqual(m.apply_tax([100,200],0.16)[0],116)
+        self.assertAlmostEqual(m.apply_tax([100,200],0.16)[1],232)
 
     @points(5)
     def test_edge_cases_and_validation(self):
