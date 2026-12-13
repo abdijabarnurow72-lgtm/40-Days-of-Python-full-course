@@ -260,18 +260,16 @@ async function loadLesson(lesson, clickedButton) {
     return;
   }
   try {
-    const markdown = await data.text();
+    let markdown = await data.text();
+    // Remove the obsolete navigation lines stored inside the lesson Markdown.
+    markdown = markdown.replace(/^\s*(?:previous|next)\s*:.*$/gim, "");
     if (!window.marked || !window.DOMPurify) throw new Error("The lesson display libraries could not be loaded.");
     const safeHtml = window.DOMPurify.sanitize(window.marked.parse(markdown));
     contentEl.innerHTML = "<h2>" + lesson.day + " — " + lesson.title + "</h2>" + safeHtml;
-    // Remove outdated Previous/Next links embedded in lesson Markdown.
+    // Also remove any rendered navigation paragraphs from older lesson files.
     contentEl.querySelectorAll("p").forEach((paragraph) => {
-      if (/^\\s*(previous|next)\\s*:/i.test(paragraph.textContent.trim())) {
-        const before = paragraph.previousElementSibling;
-        const after = paragraph.nextElementSibling;
+      if (/^\s*(?:previous|next)\s*:/i.test(paragraph.textContent.trim())) {
         paragraph.remove();
-        if (before && before.tagName === "HR") before.remove();
-        if (after && after.tagName === "HR") after.remove();
       }
     });
     status("Loaded " + lesson.day + " from private storage.");
