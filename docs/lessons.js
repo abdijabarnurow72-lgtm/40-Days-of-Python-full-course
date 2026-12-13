@@ -208,6 +208,9 @@ const accountEl = document.getElementById("account");
 const listEl = document.getElementById("lessonList");
 const contentEl = document.getElementById("lessonContent");
 const signOutButton = document.getElementById("signOut");
+const previousButton = document.getElementById("previousLesson");
+const nextButton = document.getElementById("nextLesson");
+let currentLessonIndex = -1;
 
 function status(text, isError = false) {
   statusEl.textContent = text;
@@ -234,6 +237,9 @@ function makeLessonButtons() {
 }
 
 async function loadLesson(lesson, clickedButton) {
+  currentLessonIndex = lessons.findIndex(item => item.file === lesson.file);
+  previousButton.disabled = currentLessonIndex <= 0;
+  nextButton.disabled = currentLessonIndex < 0 || currentLessonIndex >= lessons.length - 1;
   listEl.querySelectorAll("button").forEach(button => button.classList.remove("active"));
   clickedButton.classList.add("active");
   contentEl.textContent = "Loading " + lesson.day + "…";
@@ -279,6 +285,19 @@ async function start() {
   makeLessonButtons();
   status("You are signed in. Choose a day to load its private lesson.");
 }
+previousButton.addEventListener("click", () => {
+  if (currentLessonIndex > 0) {
+    const index = currentLessonIndex - 1;
+    loadLesson(lessons[index], listEl.querySelectorAll("button")[index]);
+  }
+});
+nextButton.addEventListener("click", () => {
+  if (currentLessonIndex >= 0 && currentLessonIndex < lessons.length - 1) {
+    const index = currentLessonIndex + 1;
+    loadLesson(lessons[index], listEl.querySelectorAll("button")[index]);
+  }
+});
+
 signOutButton.addEventListener("click", async () => {
   signOutButton.disabled = true;
   const { error } = await client.auth.signOut();
