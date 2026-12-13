@@ -70,36 +70,38 @@ jobs:
             core.setOutput("run_id", String(runId));
             core.setOutput("pr_number", String(prNumber));
 
-      - name: Download the trusted grading result
-        uses: actions/download-artifact@v4
-        with:
-          name: grade-result
-          path: grade-result
-          run-id: ${{ steps.verify.outputs.run_id }}
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-          repository: ${{ github.repository }}
-
-      - name: Confirm full-course completion
+      - name: Confirm full-course completion from the permanent gradebook
         env:
+          GITHUB_USERNAME: ${{ inputs.github_username }}
           VERIFIED_SCORE: ${{ inputs.verified_score }}
         run: |
           python - <<'PY'
           import json
+          import os
           from pathlib import Path
-          data = json.loads(Path("grade-result/grade-result.json").read_text(encoding="utf-8"))
-          checks = (
-              data.get("earned") == 1000,
-              data.get("available") == 1000,
-              data.get("tests_run") == 200,
-              data.get("passed") == 200,
-              data.get("failed") == 0,
-              data.get("errors") == 0,
-              data.get("skipped") == 0,
-              int(__import__("os").environ["VERIFIED_SCORE"]) == 1000,
-          )
-          if not all(checks):
-              raise SystemExit("Certificate refused: the trusted grading artifact does not prove 1,000/1,000 across all 200 checks.")
-          print("Verified: 1,000/1,000 points and 200/200 passing checks.")
+
+          username = os.environ["GITHUB_USERNAME"].strip().lstrip("@")
+          if int(os.environ["VERIFIED_SCORE"]) != 1000:
+              raise SystemExit("Certificate refused: the requested score must be 1,000.")
+
+          book = json.loads(Path("docs/data/students.json").read_text(encoding="utf-8"))
+          student = book.get("students", {}).get(username)
+          if not isinstance(student, dict):
+              raise SystemExit("Certificate refused: this learner has no permanent verified gradebook record.")
+
+          days = student.get("days", {})
+          if student.get("total_points") != 1000 or student.get("days_completed") != 40:
+              raise SystemExit("Certificate refused: the permanent gradebook does not show 1,000 points across 40 completed days.")
+
+          for number in range(1, 41):
+              day = days.get(str(number))
+              if not isinstance(day, dict) or day.get("best_points") != 25:
+                  raise SystemExit(f"Certificate refused: Day {number} is not verified at 25/25.")
+              checks = day.get("best_checks", [])
+              if len(checks) != 5 or any(item.get("status") != "PASS" for item in checks):
+                  raise SystemExit(f"Certificate refused: Day {number} does not have five passing best-score checks.")
+
+          print("Verified from permanent records: 1,000/1,000 points, 40/40 days, and 200/200 passing checks.")
           PY
 
       - name: Set up Python
