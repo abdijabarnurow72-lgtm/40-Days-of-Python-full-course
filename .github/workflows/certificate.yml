@@ -12,16 +12,18 @@ on:
         required: true
         type: string
       verified_score:
-        description: Verified score (must be 1000)
+        description: Enter 1000; the workflow independently checks the grading artifact
         required: true
         type: number
       grading_run_url:
-        description: Link to the successful grading run
+        description: URL of the learner's successful 200-test grading run
         required: true
         type: string
 
 permissions:
+  actions: read
   contents: write
+  pull-requests: read
 
 jobs:
   certificate:
@@ -32,6 +34,72 @@ jobs:
         uses: actions/checkout@v4
         with:
           ref: main
+
+      - name: Independently verify the grading run
+        id: verify
+        uses: actions/github-script@v7
+        env:
+          GRADING_RUN_URL: ${{ inputs.grading_run_url }}
+          GITHUB_USERNAME: ${{ inputs.github_username }}
+        with:
+          script: |
+            const match = process.env.GRADING_RUN_URL.match(/\/actions\/runs\/(\d+)(?:\b|$)/);
+            if (!match) throw new Error("Enter a valid GitHub Actions run URL.");
+            const runId = Number(match[1]);
+            const {data: run} = await github.rest.actions.getWorkflowRun({
+              owner: context.repo.owner, repo: context.repo.repo, run_id: runId
+            });
+            if (run.conclusion !== "success" || run.event !== "pull_request" ||
+                !String(run.name).includes("Python Challenge Autograding")) {
+              throw new Error("The supplied run is not a successful Python Challenge grading run.");
+            }
+            if (!run.pull_requests || run.pull_requests.length === 0) {
+              throw new Error("The grading run is not linked to a pull request.");
+            }
+            const prNumber = run.pull_requests[0].number;
+            const {data: pr} = await github.rest.pulls.get({
+              owner: context.repo.owner, repo: context.repo.repo, pull_number: prNumber
+            });
+            if (pr.user.login.toLowerCase() !== process.env.GITHUB_USERNAME.trim().replace(/^@/, "").toLowerCase()) {
+              throw new Error("The GitHub username does not match the grading pull request author.");
+            }
+            if (run.html_url.replace(/\/$/, "") !== process.env.GRADING_RUN_URL.replace(/\/$/, "")) {
+              throw new Error("The grading run URL does not match the official run.");
+            }
+            core.setOutput("run_id", String(runId));
+            core.setOutput("pr_number", String(prNumber));
+
+      - name: Download the trusted grading result
+        uses: actions/download-artifact@v4
+        with:
+          name: grade-result
+          path: grade-result
+          run-id: ${{ steps.verify.outputs.run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          repository: ${{ github.repository }}
+
+      - name: Confirm full-course completion
+        env:
+          VERIFIED_SCORE: ${{ inputs.verified_score }}
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          data = json.loads(Path("grade-result/grade-result.json").read_text(encoding="utf-8"))
+          checks = (
+              data.get("earned") == 1000,
+              data.get("available") == 1000,
+              data.get("tests_run") == 200,
+              data.get("passed") == 200,
+              data.get("failed") == 0,
+              data.get("errors") == 0,
+              data.get("skipped") == 0,
+              int(__import__("os").environ["VERIFIED_SCORE"]) == 1000,
+          )
+          if not all(checks):
+              raise SystemExit("Certificate refused: the trusted grading artifact does not prove 1,000/1,000 across all 200 checks.")
+          print("Verified: 1,000/1,000 points and 200/200 passing checks.")
+          PY
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -47,7 +115,6 @@ jobs:
           GITHUB_USERNAME: ${{ inputs.github_username }}
           VERIFIED_SCORE: ${{ inputs.verified_score }}
           GRADING_RUN_URL: ${{ inputs.grading_run_url }}
-          REPOSITORY: ${{ github.repository }}
           RUN_NUMBER: ${{ github.run_number }}
         run: |
           python - <<'PY'
@@ -133,14 +200,13 @@ jobs:
               grading_run_url: process.env.GRADING_RUN_URL
             });
             fs.writeFileSync(file, JSON.stringify(register, null, 2) + "\n");
-            const content = fs.readFileSync(file);
             const current = await github.rest.repos.getContent({
               owner: context.repo.owner, repo: context.repo.repo, path: file, ref: "main"
             });
             await github.rest.repos.createOrUpdateFileContents({
               owner: context.repo.owner, repo: context.repo.repo, path: file,
               message: "Register verified course certificate",
-              content: content.toString("base64"),
+              content: Buffer.from(JSON.stringify(register, null, 2) + "\n").toString("base64"),
               sha: current.data.sha,
               branch: "main"
             });
