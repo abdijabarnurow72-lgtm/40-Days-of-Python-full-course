@@ -4,6 +4,7 @@ on:
     paths: ["submissions/**","tests/**","grading/**",".github/workflows/grade.yml"]
 permissions:
   contents: read
+  pull-requests: read
 concurrency:
   group: python-challenge-${{ github.event.pull_request.number }}
   cancel-in-progress: true
@@ -26,6 +27,16 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Identify changed challenge days
+        id: changed-days
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          files="$(gh api "repos/${REPOSITORY}/pulls/${PR_NUMBER}/files" --paginate --jq '.[].filename')"
+          days="$(printf '%s\n' "$files" | grep -oE 'submissions/day-[0-9]+' | sed 's#submissions/day-##' | sort -nu | paste -sd, -)"
+          echo "days=$days" >> "$GITHUB_OUTPUT"
       - name: Install grading dependencies
         working-directory: course
         run: python -m pip install -r grading/requirements.txt
@@ -35,6 +46,7 @@ jobs:
           LEARNER_DIR: ${{ github.workspace }}/learner
           PYTHONPATH: ${{ github.workspace }}/course
           MPLBACKEND: Agg
+          TEST_DAYS: ${{ steps.changed-days.outputs.days }}
         run: python grading/grade.py
       - name: Upload machine-readable score
         if: always()
