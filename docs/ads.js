@@ -6,7 +6,7 @@
   const PUBLISHER_ID = ""; // Example format: ca-pub-1234567890123456
   const ENABLE_AUTO_ADS = false;
 
-  if (!ENABLE_AUTO_ADS || !/^ca-pub-\\d{16}$/.test(PUBLISHER_ID)) return;
+  if (!ENABLE_AUTO_ADS || !PUBLISHER_ID.startsWith("ca-pub-") || PUBLISHER_ID.length !== 23 || !/^[0-9]{16}$/.test(PUBLISHER_ID.slice(7))) return;
 
   const script = document.createElement("script");
   script.async = true;
