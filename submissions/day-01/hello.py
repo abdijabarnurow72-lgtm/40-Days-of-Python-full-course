@@ -1,0 +1,7 @@
+print("Hello, Python!")
+print("Welcome to my 40 Days of Python challenge.")
+print("I am learning to become a Python programmer.")
+print("Name: Amina")
+print("Course: Actuarial Science")
+print("Reason: Learn Python")
+print("Goal: Complete the 40 day challenge")
