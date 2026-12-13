@@ -23,5 +23,5 @@ jobs:
       - name: Upload and verify all 40 lessons
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
-          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          SUPABASE_STORAGE_ADMIN_KEY: ${{ secrets.SUPABASE_STORAGE_ADMIN_KEY }}
         run: python scripts/upload_private_lessons.py
