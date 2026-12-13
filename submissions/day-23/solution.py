@@ -1,0 +1,1 @@
+# intentionally incomplete verification sample
