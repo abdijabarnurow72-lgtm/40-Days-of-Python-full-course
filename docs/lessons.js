@@ -264,6 +264,16 @@ async function loadLesson(lesson, clickedButton) {
     if (!window.marked || !window.DOMPurify) throw new Error("The lesson display libraries could not be loaded.");
     const safeHtml = window.DOMPurify.sanitize(window.marked.parse(markdown));
     contentEl.innerHTML = "<h2>" + lesson.day + " — " + lesson.title + "</h2>" + safeHtml;
+    // Remove outdated Previous/Next links embedded in lesson Markdown.
+    contentEl.querySelectorAll("p").forEach((paragraph) => {
+      if (/^\\s*(previous|next)\\s*:/i.test(paragraph.textContent.trim())) {
+        const before = paragraph.previousElementSibling;
+        const after = paragraph.nextElementSibling;
+        paragraph.remove();
+        if (before && before.tagName === "HR") before.remove();
+        if (after && after.tagName === "HR") after.remove();
+      }
+    });
     status("Loaded " + lesson.day + " from private storage.");
   } catch (err) {
     contentEl.textContent = "Unable to display this lesson: " + (err.message || "Unknown error");
