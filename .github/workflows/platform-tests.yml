@@ -7,6 +7,12 @@ on:
       - "grading/record_progress.py"
       - "platform_tests/**"
       - "docs/index.html"
+      - "docs/auth.html"
+      - "docs/auth.js"
+      - "docs/lessons.html"
+      - "docs/lessons.js"
+      - "scripts/upload_private_lessons.py"
+      - ".github/workflows/upload-private-lessons.yml"
       - ".github/workflows/platform-tests.yml"
   pull_request:
     paths:
@@ -40,3 +46,18 @@ jobs:
           Path("/tmp/dashboard.js").write_text(match.group(1), encoding="utf-8")
           PY
           node --check /tmp/dashboard.js
+      - name: Check authentication and lesson JavaScript
+        run: |
+          node --check docs/auth.js
+          node --check docs/lessons.js
+      - name: Check private lesson upload script
+        run: python -m py_compile scripts/upload_private_lessons.py
+      - name: Confirm all 40 lesson sources exist before migration
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          lessons = sorted(Path(".").glob("Day-*.md"))
+          if len(lessons) != 40:
+              raise SystemExit(f"Expected 40 Day Markdown files, found {len(lessons)}")
+          print(f"Found {len(lessons)} lesson source files.")
+          PY
